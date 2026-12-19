@@ -1,0 +1,50 @@
+</div>
+<div id="screenGit" hidden>
+<section class="hero purple">
+<div class="copy"><h1>Check staged changes</h1><p>Catch likely secrets before they enter a Git commit.</p><div class="upload"><button class="primary" id="pickRepo"><svg class="ico"><use href="#folder"/></svg>Choose repository</button><span>Check a trusted Git folder</span></div></div>
+<svg class="art" viewBox="0 0 460 230" fill="none" aria-hidden="true">
+<defs><linearGradient id="lilac"><stop stop-color="#ab85ff"/><stop offset="1" stop-color="#dfd9ff"/></linearGradient>
+<g id="pin"><ellipse rx="32" ry="18" fill="#7051c9" opacity=".7"/><ellipse rx="26" ry="14" fill="#805bd3" stroke="#baa4ff" stroke-width="2" cy="-5"/><ellipse rx="25" ry="14" fill="url(#lilac)" cy="-10"/><ellipse rx="12" ry="6" fill="#6745b1" cy="-10"/></g></defs>
+<path fill="url(#grid)" d="M0 0h460v230H0z"/>
+<g stroke="#ad9afa" stroke-width="1.6" stroke-dasharray="4 5"><path d="M70 60l290 150M25 93l270 138M422 20l-310 165M80 166l210-114 110 55M110 214L410 60"/></g>
+<g stroke="#6944a4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="m119 95 180 95m-99-52 71-39 63 1 44-26"/></g>
+<g stroke="url(#lilac)" stroke-width="12" stroke-linejoin="round"><path d="m119 90 180 95m-99-52 71-39 63 1 44-26"/></g>
+<use href="#pin" x="119" y="95"/><use href="#pin" x="200" y="138"/><use href="#pin" x="299" y="190"/><use href="#pin" x="378" y="74"/>
+<g transform="translate(203 12)"><path d="m0 17 40-13 40 13v25q-2 35-40 49Q2 76 0 42z" fill="#855ce2" stroke="#dacdff" stroke-width="2"/><path d="m22 44 12 12 25-27" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></g>
+</svg></section>
+<section class="waiting panel" id="gitReady">
+<div class="mark"><svg class="ico"><use href="#branch"/></svg></div>
+<div class="grow"><h3>No repository selected</h3><p>Stage your changes in Git, then choose the project folder. The first check starts immediately.</p></div>
+<button class="link" id="gitHelp">How it works <svg class="ico"><use href="#arrow"/></svg></button>
+</section>
+<div class="reporthead" id="gitHead" hidden><div class="title"><h2>Staged review</h2></div>
+<div class="actions"><button id="scanGit">Scan again</button><button id="hook">Manage hook</button><button id="saveGit">Export JSON</button></div></div>
+<div id="gitStatus" role="status" hidden></div>
+<div id="gitReport"></div>
+<footer><span>Checks staged file names and added text. Matched values stay out of the report.</span><button class="link" id="gitClear" hidden>Clear report</button></footer>
+</div>
+<div id="screenNet" hidden>
+<section class="hero blue">
+<div class="copy"><h1>Review local devices</h1><p>See cached neighbors and flag unfamiliar addresses.</p><div class="upload"><button class="primary" id="startNet"><svg class="ico"><use href="#network"/></svg>Choose adapter</button><span id="liveLabel">Monitoring off</span></div></div>
+<svg class="art" viewBox="0 0 460 230" fill="none" aria-hidden="true">
+<defs><radialGradient id="radar"><stop stop-color="#42d8ff" stop-opacity=".28"/><stop offset="1" stop-color="#288aff" stop-opacity=".02"/></radialGradient><linearGradient id="trail"><stop stop-color="#45cdff" stop-opacity=".01"/><stop offset="1" stop-color="#5bc9ff" stop-opacity=".6"/></linearGradient>
+<g id="ping"><circle r="13" fill="#4aaaff" opacity=".25"/><circle r="7" fill="#a8efff" stroke="#1976de" stroke-width="3"/></g></defs>
+<path fill="url(#grid)" d="M0 0h460v230H0z"/>
+<g transform="translate(244 115) scale(1 .65)"><circle r="151" fill="url(#radar)" stroke="#369be4" stroke-dasharray="6 4"/>
+<g stroke="#449ec9"><circle r="125"/><circle r="94"/><circle r="61"/><circle r="30"/><path d="M-180 0h360M0-175v350m-115-115 230-120M-115-60l230 120"/></g>
+<g id="sweep"><path d="M0 0l-8-149A150 150 0 0 1 140-53z" fill="url(#trail)"/><path d="M0 0l140-53" stroke="#b7efff" stroke-width="3"/></g></g>
+<circle cx="244" cy="115" r="5" fill="#99daff"/>
+<g id="observedPoints"></g>
+</svg></section>
+<section class="waiting panel" id="netReady">
+<div class="mark"><svg class="ico"><use href="#network"/></svg></div>
+<div class="grow"><h3>Monitoring is off</h3><p>Choose a private network adapter to read the devices cached by this computer.</p></div>
+<button class="link" id="netHelp">How it works <svg class="ico"><use href="#arrow"/></svg></button>
+</section>
+<div class="reporthead" id="netHead" hidden><div class="title"><h2>Device inventory</h2></div>
+<div class="actions"><button id="knownBtn">Known devices</button><button id="logBtn">Load HTTP log</button><button id="saveNet">Export JSON</button></div></div>
+<input id="knownFile" type="file" accept=".json" hidden><input id="logFile" type="file" accept=".jsonl,.ndjson,.log" hidden>
+<div id="netStatus" role="status" hidden></div>
+<div id="netReport"></div>
+<footer><span>Unlisted addresses need review. Port 80 alone cannot confirm HTTP.</span><button class="link" id="netClear" hidden>Clear report</button></footer>
+</div>

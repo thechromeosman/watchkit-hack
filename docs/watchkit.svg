@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 264" width="1152" height="264" role="img" aria-label="Watchkit — Inspect extensions. Review commits. Recognize devices.">
+<defs>
+ <linearGradient id="bg" x1="0" x2="1" y1=".4" y2=".1"><stop stop-color="#0a141e"/><stop offset=".7" stop-color="#10303b"/><stop offset="1" stop-color="#104a4d"/></linearGradient>
+ <linearGradient id="w"><stop stop-color="#68d9c1"/><stop offset=".6" stop-color="#b8fff0"/><stop offset="1" stop-color="#76e2ca"/></linearGradient>
+ <pattern id="grid" width="32" height="20" patternUnits="userSpaceOnUse"><path d="m0 0 32 20m0-20L0 20" stroke="#93eada" opacity=".09" stroke-width=".7"/></pattern>
+ <path id="p" d="M-128 0 0-67 128 0 0 67Z" stroke-linejoin="round" stroke-width="2"/>
+</defs>
+<rect width="1152" height="264" rx="21" fill="url(#bg)"/>
+<path fill="url(#grid)" d="M650 0h480q22 0 22 22v220q0 22-22 22H650z"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="55" y="106" font-weight="700" letter-spacing="-3.5" font-size="69" fill="#f4fbff">Watchkit</text>
+<text x="58" y="151" font-size="22" fill="#c1dbdf">Inspect extensions. Review commits. Recognize devices.</text>
+<g font-size="16" font-weight="600"><text x="58" y="211" fill="#80eed2">ExtRay</text><text x="150" y="211" fill="#c4b3ff">CommitGuard</text><text x="299" y="211" fill="#85d4ff">NetLantern</text></g></g>
+<g transform="translate(889 124)" stroke="#6ad7c3">
+<path d="m-230-65 86 44m320 81 82-43m-435 93 111-62m197-122 62-32" stroke-dasharray="6 5"/>
+<use href="#p" fill="#133c47" y="47" opacity=".65"/><use href="#p" fill="#235661" y="25" opacity=".75"/><use href="#p" fill="#34756f" y="3"/><use href="#p" fill="url(#w)" y="-21"/>
+<path d="m-59-41 27 49L0-29 32 8l27-49" fill="none" stroke-width="14" stroke-linejoin="round" stroke="#103339"/>
+<path d="m-190 19h380" fill="none" stroke="#8cfeda" stroke-width="2"/><circle cx="-190" cy="19" r="4" fill="#8cfeda"/><circle cx="190" cy="19" r="4" fill="#8cfeda"/>
+</g></svg>

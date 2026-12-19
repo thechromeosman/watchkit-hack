@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IO6n0yCEkad4ElU7MOwBF4NwRtJ5qpbmPN0/lK18f7s=' 'sha256-+jsXAwEIj49bFAvEtcx/SQqs2CgZzXqzFRbZb2G/1VU='; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ExtRay • Extension inspector</title>
+<style>:root{--ink:#142931;--dim:#5c7076;--line:#dfe6e6;--teal:#087867;--pale:#e6f6f1;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f7;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button,.brand,.right,.local,.upload,.actions,.title,.search,.dialogbar,.top,.reporthead,.bar,footer{display:flex;align-items:center}
+button{justify-content:center;cursor:pointer;gap:8px;white-space:nowrap;background:white;border:1px solid #d7e0e0;padding:0 15px;height:39px;border-radius:9px;font-weight:600;font-size:13px;transition:background .15s,border .15s}
+button:hover{background:#f0f7f5;border-color:#a7bbb9}
+button:disabled{opacity:.52;cursor:wait}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #28aa92;outline-offset:2px}
+.ico{height:18px;width:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1120px, 92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.reporthead,.bar,footer,.dialogbar{justify-content:space-between}
+.top{height:72px}
+.brand{font-size:24px;font-weight:750;letter-spacing:-1.15px;gap:10px}
+.right{gap:22px}
+.local,.quiet{gap:7px;font-size:13px;font-weight:550}
+.local{color:var(--teal)}
+.quiet{border:0;border-left:1px solid var(--line);border-radius:0;height:24px;padding:0 0 0 21px;background:none}
+.quiet:hover,.link:hover{color:var(--teal);background:none;text-decoration:underline}
+.hero{isolation:isolate;margin-top:28px;position:relative;overflow:hidden;background:radial-gradient(ellipse 35% 140% at 80% 40%,#175350,transparent),linear-gradient(105deg,#102630,#103439);color:white;border-radius:18px}
+.hero.drag{outline:3px dashed #159779;outline-offset:5px}
+.copy{padding:35px 40px 36px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.5vw,39px);line-height:1.2;letter-spacing:-1.45px;font-weight:650}
+.copy p{margin:8px 0 25px;color:#c2d4d7;font-size:15px}
+.upload{gap:17px;font-size:13px;color:#bcd0d1}
+.upload b{font-family:var(--mono);font-weight:500;color:#e0f6f1}
+.primary{background:#7af0c9;color:#0f3530;border:none;font-size:14px;height:44px;padding:0 19px}
+.primary:hover{background:#afffe2}
+.art{position:absolute;right:0;top:50%;width:42%;transform:translateY(-50%);z-index:-1;mask-image:linear-gradient(to right,transparent,#000 21%)}
+.reporthead{gap:14px;margin:29px 0 17px}
+h2{font-size:23px;letter-spacing:-.75px;line-height:1.25;font-weight:650}
+.title{gap:12px}
+.tag,.points,.level{font-size:12px;border-radius:6px;font-weight:600;padding:3px 8px;white-space:nowrap}
+.actions{gap:10px}
+.overview,.panel{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 2px 4px #0f242803}
+.overview{display:grid;grid-template-columns:1.6fr 1.1fr 1fr 1fr;align-items:center;padding:24px 26px;gap:18px;margin-bottom:20px}
+.package,.score,.metric{min-width:0;display:flex;align-items:center;gap:14px}
+.package>div:last-child{min-width:0}
+.avatar{flex:none;width:52px;height:52px;border-radius:14px;color:white;background:#1b7567;display:grid;place-items:center}
+.avatar svg{height:30px;width:30px}
+h3{font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.4px;overflow-wrap:anywhere}
+.meta{color:var(--dim);font-size:12.5px;margin-top:5px;overflow-wrap:anywhere}
+.score,.metric{padding-left:clamp(12px,2.3vw,29px);border-left:1px solid var(--line);height:58px}
+.gauge{display:grid;place-items:center;position:relative;width:57px;height:57px;flex:none}
+.gauge svg{position:absolute;width:100%;height:100%;transform:rotate(-90deg)}
+.gauge strong{font-size:19px;letter-spacing:-.6px}
+.score small,.metric small{display:block;font-size:13px;color:var(--dim)}
+.score b{display:block;font-size:14px;margin-top:3px}
+.metric .ico{color:#4c7777;height:24px;width:24px;stroke-width:1.6}
+.metric b{display:block;font-size:24px;line-height:1.25;letter-spacing:-.7px;font-weight:600}
+.panel{overflow:hidden}
+.bar{padding:0 23px;gap:12px;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:25px}
+nav button{height:62px;padding:0 1px;border:0;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:550;font-size:14px;color:var(--dim)}
+nav button[aria-pressed=true]{border-bottom-color:#148573;color:#086e60}
+nav button:hover{background:transparent;color:var(--teal)}
+nav span{background:#f0f3f4;font-size:12px;line-height:21px;padding:0 7px;border-radius:7px}
+nav button[aria-pressed=true] span,.positive{background:var(--pale);color:var(--teal)}
+.search{gap:7px;color:#6c7d82;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:13px}
+.search .ico{width:16px}
+.search input{height:33px;border:0;padding:0;width:135px;color:var(--ink);background:transparent}
+.search:focus-within{outline:2px solid var(--teal)}
+.search input:focus-visible{outline:none}
+.note,.comparison{background:#f9fbfb;padding:13px 24px;font-size:13px;color:var(--dim);border-bottom:1px solid var(--line)}
+.row,summary{display:flex;align-items:center;gap:15px;padding:17px 24px}
+.row+.row,details+details{border-top:1px solid #eaf0ef}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8fcfb}
+summary .chev{color:#739090}
+details[open] .chev{transform:rotate(90deg)}
+.points{width:53px;text-align:center;font-size:13px;padding:5px;background:#edf1f3;color:#526973;flex:none}
+.high{background:#feebe6;color:#aa4127}
+.med{background:#fff3d9;color:#915804}
+.key{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.sub,code{font-family:var(--mono);font-size:12px;color:#607479;overflow-wrap:anywhere}
+.sub{margin-top:3px}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{color:#52646a;background:#f2f5f6;font-weight:500}
+.description{padding:0 55px 20px 92px;color:#42575d;font-size:14px;overflow-wrap:anywhere}
+.description code{display:block;margin-top:6px}
+.empty{padding:28px;text-align:center;color:var(--dim)}
+.domain{width:28%;height:6px;background:#e5f1ef;border-radius:10px}
+.domain i{display:block;background:#55aa9c;height:100%;border-radius:10px}
+.comparison{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.comparison strong{color:var(--ink)}
+.link{background:none;color:var(--teal);border:0;padding:0;height:auto}
+footer{font-size:12.5px;color:var(--dim);margin:19px 0 36px;gap:15px}
+#status{font-size:14px;margin-top:17px;background:var(--pale);color:#135a49;border:1px solid #bfdfd4;border-radius:9px;padding:12px 16px;overflow-wrap:anywhere}
+#status.error{color:#963316;background:#fff1ea;border-color:#f6d2bc}
+dialog{width:min(490px,92%);max-height:85vh;color:var(--ink);padding:25px;border-radius:16px;border:0;box-shadow:0 25px 60px #07192438}
+dialog::backdrop{background:#0e293382;backdrop-filter:blur(3px)}
+.dialogbar button{width:32px;height:32px;padding:0}
+#body p{color:#41575e;margin:15px 0}
+#body button{width:100%;margin-top:12px}
+#body h3{font-size:16px;margin-top:18px}
+#body details{background:#f7f9f9;padding:0 12px 10px}
+#body summary{padding:12px 0 3px;font-weight:bold}
+.weight{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;gap:12px}
+@media(max-width:940px){
+ .copy{padding:29px}.art{right:-4%;width:39%}.copy p{max-width:54%;font-size:14px}
+ .overview{padding:21px 18px;gap:12px;grid-template-columns:1.6fr 1.15fr 1fr .8fr}
+ .metric .ico{display:none}.score{gap:8px}.gauge{width:46px;height:46px}
+ nav{gap:17px}.bar{padding:0 17px}.search input{width:94px}.package{gap:10px}
+}
+@media(max-width:760px){
+ .overview{grid-template-columns:1.2fr 1fr;gap:18px}.metric:nth-child(3){border:0;padding:0}.metric .ico{display:block}
+ .bar,.reporthead{align-items:stretch;flex-direction:column}.bar{padding:0 16px 12px}.search input{width:100%}
+ .actions button{flex:1}.art{opacity:.52;right:-9%}.copy p{max-width:73%}
+ .row,summary{padding:15px 16px;gap:10px}.description{padding:0 24px 17px 79px}.note,.comparison{padding:12px 16px}
+ .top{height:62px}.hero{margin-top:20px}nav{justify-content:space-between;gap:14px;overflow:auto}nav button{font-size:13px;height:52px}
+ .reporthead{margin-top:21px}.meta{font-size:12px}.avatar{height:41px;width:41px;border-radius:11px}
+ .overview h3{font-size:16px}.domain{width:22%}
+}
+@media(max-width:535px){
+ .wrap{width:92%}.brand{font-size:21px;gap:6px}.brand svg{width:26px}.right{gap:11px}.local,.quiet{font-size:12px;gap:4px}.quiet{padding-left:10px}
+ .hero{border-radius:14px}.copy{padding:23px 19px}.copy p{font-size:14px;max-width:84%;margin-bottom:19px}
+ .art{width:45%;opacity:.35;right:-13%;top:68%}.upload{align-items:flex-start;flex-direction:column;gap:10px;font-size:12px}
+ .actions button{font-size:12px;padding:0 7px;gap:5px}
+ .overview{padding:17px 14px;gap:15px 10px;grid-template-columns:1fr 1fr}
+ .score,.metric{padding-left:10px}.score small,.metric small{font-size:12px}.score b{font-size:13px}
+ .gauge{width:43px;height:43px}.gauge strong{font-size:16px}.metric{height:40px;gap:9px}.metric b{font-size:20px}
+ .package{gap:7px}.package .avatar{width:33px;height:33px;border-radius:9px}.meta{font-size:11px}
+ .tag{display:none}.row .tag{display:inline;white-space:normal;max-width:37%}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}nav button{height:41px}
+ footer{flex-direction:column;align-items:flex-start}.domain{display:none}.description{padding-left:18px}
+ .points{width:42px}.sub{font-size:11px}.row,summary{padding:14px 12px;gap:9px}
+}
+
+#artifact{font:12px/1.55 var(--mono);overflow-wrap:anywhere;color:var(--dim);margin:-4px 0 12px;user-select:all}
+button:disabled{cursor:not-allowed}
+
+[hidden]{display:none!important}
+.waiting{display:flex;align-items:center;gap:18px;padding:25px 27px;margin-top:24px}
+.waiting h3{font-size:17px;letter-spacing:-.25px}
+.waiting p{color:var(--dim);margin:5px 0 0;line-height:1.55}
+.waiting .mark{background:var(--pale);color:var(--teal);width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
+.waiting .mark .ico{height:23px;width:23px}
+.waiting .link{gap:3px;padding:7px 0}
+.waiting .link .ico{height:15px;width:15px}
+@media(max-width:760px){
+ .waiting{display:grid;grid-template-columns:auto 1fr;padding:17px;gap:8px 14px;margin-top:16px}
+ .waiting .mark{align-self:start;width:36px;height:36px}
+ .waiting .link{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="box" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4m-8 4v10M8 5l8 4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6q-1 6-8 9-7-3-8-9V6zM8.5 12l2.5 2.5 5-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.1"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M4 8h16l-4-4m4 12H4l4 4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></symbol>
+<symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-3 9 3 15 0v10c-6 3-10-3-15 0"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 36 36" width="31" height="31" aria-hidden="true"><path d="M4 11V4h7m14 0h7v7M4 25v7h7m14 0h7v-7" fill="none" stroke="#188878" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 10 16 16m0-16L10 26" stroke="#142f35" stroke-width="4.6" stroke-linecap="round"/></svg>ExtRay</div>
+<div class="right"><span class="local"><svg class="ico"><use href="#shield"/></svg>Local only</span><button class="quiet" id="guide"><svg class="ico"><use href="#help"/></svg>How it works</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" id="drop">
+<div class="copy">
+<h1>Inspect an extension</h1>
+<p>Review permissions, code signals and domains before installing.</p>
+<div class="upload"><button class="primary" id="open"><svg class="ico"><use href="#upload"/></svg>Open package</button><span>or drop a <b>.crx</b>, <b>.xpi</b> or <b>.zip</b> file</span></div>
+</div>
+<svg class="art" viewBox="0 0 460 230" fill="none" aria-hidden="true">
+<defs>
+<pattern id="grid" width="30" height="18" patternUnits="userSpaceOnUse"><path d="m0 0 30 18m0-18L0 18" stroke="#93eada" opacity=".12" stroke-width=".6"/></pattern>
+<linearGradient id="glass" x1=".2" y1="1" x2=".7" y2="0"><stop stop-color="#4afac8" stop-opacity=".35"/><stop offset="1" stop-color="#43ecdc" stop-opacity=".03"/></linearGradient>
+<linearGradient id="ice" x1=".3" y1=".8" x2=".5" y2="0"><stop stop-color="#48eac7"/><stop offset="1" stop-color="#cbfff4"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#239d8e"/><stop offset=".45" stop-color="#6eefc9"/><stop offset=".48" stop-color="#229f8b"/><stop offset="1" stop-color="#49ddcc"/></linearGradient>
+<path id="plate" d="M-114-4l105-56q9-5 18 0L114-4q9 5 0 10L9 62q-9 5-18 0L-114 6q-9-5 0-10Z"/>
+<path id="piece" d="M-53-50h37q6 0 4-6c-4-15 5-22 15-22s19 8 15 22q-2 6 4 6h26q6 0 6 6v30q0 6 6 4c13-5 23 2 23 14s-10 19-23 15q-6-2-6 4v26q0 6-6 6H15q-6 0-4-6c4-12-4-21-15-21s-19 8-15 21q2 6-4 6h-30q-6 0-6-6V17q0-6 6-4c14 5 22-4 22-15s-8-19-22-14q-6 2-6-4v-24q0-6 6-6Z"/>
+</defs>
+<path fill="url(#grid)" d="M0 0h460v230H0z"/>
+<g stroke="#63e9c9" opacity=".55"><path d="m0 148 54-29 54 28 65-35m87 39 82 43 88-47m-107-16 61-33 93 51M131 20l90 49m89-9 57-31 55 30" stroke-dasharray="4 5"/>
+<path d="M62 78h59l28-15m177 83 31 17h45M83 188h38l41-22m178-92 42-23h24" stroke-width="1.4"/></g>
+<g fill="#6cecc7"><circle cx="62" cy="78" r="3"/><circle cx="402" cy="163" r="3"/><circle cx="83" cy="188" r="3"/><circle cx="406" cy="51" r="3"/></g>
+<g transform="translate(236 144)" stroke="#61d6c5" stroke-width="1.2">
+<use href="#plate" fill="#0c353f" stroke-dasharray="5 5" opacity=".72"/>
+<use href="#plate" y="-18" fill="url(#glass)" opacity=".72"/>
+<use href="#plate" y="-37" fill="url(#glass)" stroke="#8ff6d7"/>
+<g stroke-dasharray="4 4" opacity=".75"><path d="M-118 0v-56M118 0v-56M0 64V25"/></g>
+</g>
+<g transform="translate(236 79)">
+<use href="#piece" transform="matrix(.83 .44 -.83 .44 0 13)" fill="url(#edge)"/>
+<use href="#piece" transform="matrix(.83 .44 -.83 .44 0 9)" fill="url(#edge)"/>
+<use href="#piece" transform="matrix(.83 .44 -.83 .44 0 5)" fill="url(#edge)"/>
+<use href="#piece" transform="matrix(.83 .44 -.83 .44 0 0)" fill="url(#ice)" stroke="#defff9" stroke-width="1.6"/>
+</g>
+<path d="M79 112H393" stroke="#4dffb4" stroke-width="6" opacity=".12"/><path d="M79 112H393" stroke="#98ffce" stroke-width="1.5"/>
+</svg>
+</section>
+<input type="file" id="picker" accept=".zip,.crx,.xpi" hidden>
+<div id="status" role="status" aria-live="polite" hidden></div>
+<section id="extReady" class="waiting panel">
+<div class="mark"><svg class="ico"><use href="#box"/></svg></div>
+<div class="grow"><h3>No package selected</h3><p>Choose a browser extension file to see its risk score, permissions and source locations.</p></div>
+<button class="link" id="extHelp">How it works <svg class="ico"><use href="#arrow"/></svg></button>
+</section>
+<section id="report" aria-labelledby="heading" hidden>
+<div class="reporthead"><div class="title"><h2 id="heading">Audit report</h2></div><div class="actions">
+<button id="compareBtn"><svg class="ico"><use href="#compare"/></svg>Compare versions</button>
+<button id="save"><svg class="ico"><use href="#download"/></svg>Export JSON</button>
+</div></div>
+<div id="artifact" hidden></div>
+<div class="overview" id="overview"></div>
+<div class="panel">
+<div class="bar"><nav id="tabs" aria-label="Report sections"></nav>
+<label class="search"><svg class="ico"><use href="#search"/></svg><input type="search" id="filter" placeholder="Filter results" aria-label="Filter results" maxlength="120"></label></div>
+<div id="results"></div>
+</div>
+</section>
+<footer><span>Static analysis can miss hidden behavior and flag harmless code.</span><button class="link" id="reset" hidden>Clear report</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="caption"><div class="dialogbar"><h2 id="caption"></h2><button id="close" aria-label="Close"><svg class="ico"><use href="#x"/></svg></button></div><div id="body"></div></dialog>
+<script id="engine">"use strict";
+// This file also runs in a dedicated, network-disabled Web Worker.
+const MiB = 1024 * 1024;
+const maxPackage = 32 * MiB;
+const decoder = new TextDecoder("utf-8", { fatal: true });
+const byteOrder = new Uint32Array(256);
+for (let i = 0; i < 256; i++) {
+  let crc = i;
+  for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xEDB88320 : 0);
+  byteOrder[i] = crc;
+}
+
+function validate(ok, reason = "The package is incomplete or malformed.") {
+  if (!ok) throw new Error(reason);
+}
+function crc32(data) {
+  let c = -1;
+  for (const byte of data) c = (c >>> 8) ^ byteOrder[(c ^ byte) & 255];
+  return (~c) >>> 0;
+}
+
+async function inflate(data, size) {
+  let transform;
+  try { transform = new DecompressionStream("deflate-raw"); }
+  catch { throw new Error("This browser needs support for raw DEFLATE. Try a recent Chromium or Firefox browser."); }
+  const reader = new Blob([data]).stream().pipeThrough(transform).getReader();
+  const out = new Uint8Array(size);
+  let n = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      validate(n + value.length <= size, "Archive inflated beyond its declared size.");
+      out.set(value, n);
+      n += value.length;
+    }
+    validate(n === size);
+    return out;
+  } finally { await reader.cancel().catch(() => {}); }
+}
+
+async function unpack(buffer) {
+  validate(buffer.byteLength <= maxPackage, "Select an archive of at most 32 MiB.");
+  const bytes = new Uint8Array(buffer);
+  const view = new DataView(buffer);
+  const u32 = i => view.getUint32(i, true);
+  const u16 = i => view.getUint16(i, true);
+  let start = 0;
+  validate(bytes.length >= 22);
+  if (u32(0) === 0x34327243) {
+    const version = u32(4);
+    validate([2, 3].includes(version), "Only CRX2 and CRX3 are supported.");
+    start = version === 3 ? 12 + u32(8) : 16 + u32(8) + u32(12);
+    validate(start <= 4 * MiB && start + 22 <= bytes.length, "Invalid CRX header.");
+  }
+  validate(u32(start) === 0x04034b50, "Choose a CRX, XPI or ZIP extension package.");
+  let end = bytes.length - 22;
+  const floor = Math.max(start, end - 65535);
+  while (end >= floor && !(u32(end) === 0x06054b50 && end + 22 + u16(end + 20) === bytes.length)) end--;
+  validate(end >= floor, "ZIP directory missing.");
+  const count = u16(end + 10);
+  validate(u32(end + 4) === 0 && u16(end + 8) === count && count > 0 && count <= 3000,
+    "Choose a single, non-ZIP64 archive with 1 to 3,000 entries.");
+  const central = start + u32(end + 16);
+  validate(central + u32(end + 12) === end);
+  const files = new Map(), seen = new Set(), ranges = [], pending = [];
+  let cursor = central, allSize = 0, textSize = 0, skipped = 0;
+  for (let i = 0; i < count; i++) {
+    validate(cursor + 46 <= end && u32(cursor) === 0x02014b50);
+    const flags = u16(cursor + 8), method = u16(cursor + 10);
+    const crc = u32(cursor + 16), packed = u32(cursor + 20), size = u32(cursor + 24);
+    const length = u16(cursor + 28), local = start + u32(cursor + 42);
+    validate(!(flags & 0x2041) && [0, 8].includes(method) && u16(cursor + 34) === 0,
+      "Encrypted, split or unsupported ZIP entries.");
+    validate(length && length <= 1024 && cursor + 46 + length <= end);
+    const name = decoder.decode(bytes.subarray(cursor + 46, cursor + 46 + length));
+    const key = name.normalize("NFC").toLowerCase();
+    validate(name.length>0 && !seen.has(key) && !/[\\:\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(name)
+      && !name.startsWith("/") && !name.includes("//") && !name.split("/").some(p => p === "." || p === ".."),
+      "Duplicate or unsafe path in archive.");
+    seen.add(key);
+    cursor += 46 + length + u16(cursor + 30) + u16(cursor + 32);
+    validate(local + 30 <= central && u32(local) === 0x04034b50 && u16(local + 8) === method &&
+      flags === u16(local + 6) && u16(local + 26) === length);
+    const dataStart = local + 30 + length + u16(local + 28);
+    validate(dataStart + packed <= central && decoder.decode(bytes.subarray(local + 30, local + 30 + length)) === name);
+    if (!(flags & 8)) validate(u32(local + 14) === crc && u32(local + 18) === packed && u32(local + 22) === size);
+    let recordEnd = dataStart + packed;
+    if (flags & 8) {
+      const matches = n => n + 12 <= central && u32(n) === crc && u32(n+4) === packed && u32(n+8) === size;
+      if (matches(recordEnd)) recordEnd += 12;
+      else {
+        validate(recordEnd+16<=central && u32(recordEnd)===0x08074b50 && matches(recordEnd+4),
+          "Missing or inconsistent ZIP data descriptor.");
+        recordEnd += 16;
+      }
+    }
+    validate(method !== 0 || packed === size, "Invalid uncompressed ZIP size.");
+    ranges.push([local,recordEnd]);
+    allSize += size;
+    validate(allSize <= 96 * MiB, "More than 96 MiB of declared content.");
+    if (name.endsWith("/")) { validate(size === 0); continue; }
+    if (!/\.(?:[cm]?js|jsx|ts|tsx|html?|xhtml|css|json|svg|xml|txt|vue)$/i.test(name)) { skipped++; continue; }
+    textSize += size;
+    validate(size <= 8 * MiB && textSize <= 32 * MiB, "Text limits exceeded (8 MiB per file, 32 MiB total).");
+    pending.push({name,method,packed,dataStart,crc,size});
+  }
+  validate(cursor === end);
+  ranges.sort((a,b) => a[0] - b[0]);
+  for (let i = 1; i < ranges.length; i++) validate(ranges[i][0] >= ranges[i-1][1], "Overlapping ZIP records.");
+  // Inspect every entry boundary and the total budget before decompressing any text.
+  validate(pending.some(e => e.name === "manifest.json"), "Missing manifest.json at the root of the package.");
+  for (const {name,method,packed,dataStart,crc,size} of pending) {
+    const data = bytes.subarray(dataStart, dataStart + packed);
+    const raw = method === 8 ? await inflate(data, size) : data;
+    validate(raw.length === size && crc32(raw) === crc, "ZIP checksum or size mismatch.");
+    files.set(name, decoder.decode(raw));
+  }
+  return { files, skipped };
+}
+
+const permissionRules = new Map([
+  ["<all_urls>", [22, "Access across all supported sites", "Check why the extension needs access beyond the sites it serves."]],
+  ["cookies", [16, "Cookie access", "Can work with cookies for hosts where it has the necessary access."]],
+  ["clipboardRead", [14, "Clipboard read access", "Pasted content may contain private information. Check when reading is needed."]],
+  ["clipboardWrite", [4, "Clipboard write access", "Can change what gets pasted into other apps."]],
+  ["history", [14, "Browsing history", "Allows access to browsing history."]],
+  ["tabs", [6, "Tab metadata", "Can expose sensitive tab properties such as URLs and titles."]],
+  ["scripting", [8, "Script injection permission", "Allows script injection when combined with the required site access."]],
+  ["webRequest", [10, "Web request visibility", "May observe requests within the extension’s allowed scope."]],
+  ["webRequestBlocking", [12, "Blocking web requests", "Can affect requests where the platform allows it."]],
+  ["proxy", [18, "Proxy control", "Review changes to browser network routing."]],
+  ["nativeMessaging", [18, "Native application messaging", "Can communicate with compatible installed applications."]],
+  ["debugger", [20, "Browser debugging access", "Powerful access to attached debugging targets."]],
+  ["downloads", [6, "Downloads access", "May manage and inspect downloads."]],
+  ["management", [12, "Extension management", "May inspect or manage installed extensions."]],
+  ["geolocation", [10, "Location permission", "May request access to the device’s location."]],
+  ["privacy", [8, "Privacy settings", "May alter supported browser privacy settings."]],
+  ["bookmarks", [6, "Bookmark access", "May read or modify bookmarks."]]
+]);
+
+const patterns = [
+  ["keyboard", /(?:addEventListener\s*\(\s*["'`](?:keydown|keyup|keypress)["'`]|\bonkey(?:down|up|press)\s*=)/ig, 8, "Keyboard listener", "Often used for shortcuts. Check the listener’s scope and what happens to input."],
+  ["clipboard", /(?:\bclipboard\s*(?:\?\.|\.)\s*read(?:Text)?\s*\(|\bexecCommand\s*\(\s*["']paste["'])/ig, 12, "Clipboard read reference", "Look for an explicit user action and how the returned text is handled."],
+  ["dynamic", /(?:\beval\s*\(|\bnew\s+Function\s*\()/g, 14, "Dynamic code reference", "Review how strings are converted to executable code."],
+  ["cookie", /(?:\bdocument\s*\.\s*cookie\b|\b(?:chrome|browser)\s*\.\s*cookies\b)/g, 10, "Cookie API reference", "Inspect why the extension interacts with cookies."],
+  ["beacon", /\bsendBeacon\s*\(/g, 6, "Background transmission reference", "Check the destination and data supplied to sendBeacon."],
+  ["http", /\bhttp:\/\/(?!localhost\b|127\.0\.0\.1\b|\*|www\.w3\.org\/)[a-z0-9]/ig, 8, "Plain HTTP literal", "A URL string may represent a link, example, or request. Check whether data travels over HTTP."],
+  ["location", /\bgeolocation\s*\.\s*(?:getCurrentPosition|watchPosition)\s*\(/g, 10, "Location API reference", "Review whether location is essential for the feature."],
+  ["fingerprint", /\b(?:toDataURL|getImageData|readPixels)\s*\(/g, 4, "Canvas or graphics readback", "May support image processing or identification. This match alone cannot establish tracking."]
+];
+
+function analyze(files, skipped = 0) {
+  let m;
+  try { m = JSON.parse(files.get("manifest.json")); }
+  catch { throw new Error("Cannot parse manifest.json as JSON."); }
+  validate(m && [2,3].includes(m.manifest_version) && typeof m.name === "string" && m.name.trim().length &&
+    typeof m.version === "string" && m.version.trim().length, "Expected a Manifest V2 or V3 extension with a name and version.");
+  const clean = s => s.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu, " ").slice(0, 150);
+  const perms = new Map(), findings = [], domains = new Map();
+  const extId = m.browser_specific_settings?.gecko?.id ?? m.applications?.gecko?.id ?? "";
+  validate(typeof extId === "string", "Invalid Firefox extension identifier.");
+  let declarations = 0;
+  const push = (values, source, optional) => {
+    if (values === undefined) return;
+    validate(Array.isArray(values), "Invalid permission or content-script declaration.");
+    for (const name of values) {
+      validate(++declarations<=12000, "Too many permission entries.");
+      validate(typeof name === "string" && name.trim().length > 0 && name.length <= 1024 && !/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/u.test(name),
+        "Unsupported permission entry.");
+      const id = JSON.stringify([source, name]);
+      if (!perms.has(id)) perms.set(id, {name, source, optional});
+      validate(perms.size <= 3000, "Too many permission declarations.");
+    }
+  };
+  push(m.permissions, "Permission", false);
+  push(m.host_permissions, "Host", false);
+  push(m.optional_permissions, "Optional", true);
+  push(m.optional_host_permissions, "Optional host", true);
+  validate(m.content_scripts === undefined || Array.isArray(m.content_scripts));
+  for (const c of m.content_scripts || []) {
+    validate(Array.isArray(c?.matches) && c.matches.length > 0, "Invalid content-script matches.");
+    push(c.matches, "Content script", false);
+  }
+  const permissionPoints = new Map();
+  for (const {name, source, optional} of perms.values()) {
+    const key = /^(?:\*|https?|wss?):\/\/\*\//i.test(name) ? "<all_urls>" : name;
+    const rule = permissionRules.get(key);
+    if (!rule) continue;
+    const [value, title, description] = rule;
+    const points = optional ? Math.ceil(value / 2) : value;
+    if ((permissionPoints.get(key)?.points || 0) < points)
+      permissionPoints.set(key, {id:"permission:"+key, type:"Permission", title, description, points,
+        locations:["manifest.json · " + source + " · " + name], count:1});
+  }
+  findings.push(...permissionPoints.values());
+  const code = new Map();
+  let references = 0;
+  for (const [file, text] of files) {
+    const matches = [];
+    for (const [id, regex, points, title, description] of patterns) {
+      if (id !== "http" && !/\.(?:[cm]?js|jsx|ts|tsx|html?|xhtml|vue|svg)$/i.test(file)) continue;
+      for (const match of text.matchAll(regex)) {
+        validate(++references <= 60000, "Too many references for an interactive review.");
+        if (!code.has(id)) code.set(id, {id:"code:"+id, type:"Code", title, points, description, locations:[], count:0});
+        const entry = code.get(id);
+        if (++entry.count <= 12) matches.push([match.index, entry]);
+      }
+    }
+    const url = /(?:\b(?:https?|wss?):|\*:)(?:\\?\/){2}(?:\*\.)?([a-z0-9._-]{1,253}|\[[a-f0-9:]{2,45}\])(?=[:/?#\s"'\\`),<\]}]|$)/ig;
+    for (const match of text.matchAll(url)) {
+      validate(++references <= 60000, "Too many references for an interactive review.");
+      const host = match[1].toLowerCase().replace(/\.$/, "");
+      if (!host || host === "localhost" || host === "[::1]" || host.startsWith("127.")) continue;
+      if (!domains.has(host)) domains.set(host, {host, count:0, locations:[]});
+      validate(domains.size <= 1000, "More than 1,000 literal hosts. Review the package manually.");
+      const entry = domains.get(host);
+      if (++entry.count <= 12) matches.push([match.index, entry]);
+    }
+    let offset = 0, line = 1;
+    matches.sort((a,b) => a[0] - b[0]);
+    for (const [at, entry] of matches) {
+      for (; offset < at; offset++) if (text.charCodeAt(offset) === 10) line++;
+      const loc = file + ":" + line;
+      if (!entry.locations.includes(loc)) entry.locations.push(loc);
+    }
+  }
+  findings.push(...code.values());
+  findings.sort((a,b) => b.points - a.points);
+  const raw = findings.reduce((sum,x) => sum + x.points, 0);
+  return {name:clean(m.name), version:clean(m.version), manifestVersion:m.manifest_version,
+    id:clean(extId),
+    inspected:files.size, skipped, score:Math.min(100, raw), raw, findings,
+    permissions:[...perms.values()], domains:[...domains.values()].sort((a,b) => b.count - a.count || a.host.localeCompare(b.host))};
+}
+
+function changes(old, current) {
+  const describe = r => new Set([
+    ...r.permissions.map(x => x.source + " · " + x.name),
+    ...r.domains.map(x => "Domain · " + x.host),
+    ...r.findings.filter(x => x.type === "Code").map(x => "Code · " + x.title)
+  ]);
+  const a = describe(old), b = describe(current);
+  return {added:[...b].filter(k => !a.has(k)), removed:[...a].filter(k => !b.has(k)),
+    delta:current.score - old.score,
+    mismatch:old.name !== current.name || Boolean(old.id && current.id && old.id !== current.id)};
+}
+
+if (typeof self !== "undefined" && typeof document === "undefined") {
+  self.onmessage = async event => {
+    try {
+      const { files, skipped } = await unpack(event.data);
+      const result = analyze(files, skipped);
+      if (self.crypto?.subtle) {
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", event.data));
+        result.sha256 = Array.from(digest,b=>b.toString(16).padStart(2,"0")).join("");
+      }
+      self.postMessage({result});
+    } catch (error) {
+      self.postMessage({error: error instanceof RangeError ? "Invalid archive boundaries." : error.message});
+    }
+  };
+}
+if (typeof module !== "undefined") module.exports = { unpack, analyze, changes, crc32 };
+</script>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const escapeText = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = (name, extra="") => '<svg class="ico '+extra+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
+let current = null, prior = null, active = "Findings", target = "current", busy = false;
+const signed = v => v > 0 ? "+" + v : String(v);
+const risk = score => score >= 60 ? ["Elevated","#e56a43"] : score >= 25 ? ["Moderate","#ce8c15"] : ["Lower","#15917b"];
+
+function dialog(title, html) {
+  $("caption").textContent = title;
+  $("body").innerHTML = html;
+  if (!$("modal").open) $("modal").showModal();
+}
+$("close").onclick = () => $("modal").close();
+$("modal").onclick = e => { if (e.target === $("modal")) $("modal").close(); };
+
+function guide() {
+  const weights = [...permissionRules].map(([key, v])=>[key,v[0]]).concat(patterns.map(x=>[x[3],x[2]]));
+  dialog("ExtRay help", `<h3>Inspect an extension</h3>
+  <p>Choose <b>Open package</b> or drop a CRX, XPI or ZIP onto the banner. Files stay in this browser. Select a finding for details and source locations. Use the tabs to see all declared permissions and literal hosts.</p>
+  <h3>Compare versions</h3><p>Open the current release first. Choose <b>Compare versions</b> and open an older package. Changes cover permission declarations, host names and matched code categories. Source edits within a category may be invisible.</p>
+  <h3>Reading the score</h3><p>Each matched rule adds points once. Optional permissions receive half weight rounded up. Broad access patterns share a rule. Host counts alone add no points. The score is capped at 100. Lower is 0–24, moderate is 25–59 and elevated is 60–100.</p>
+  <details><summary>View all rule weights ＋</summary>${weights.map(([k,v])=>'<div class="weight"><span>'+escapeText(k)+'</span><b>+'+v+'</b></div>').join("")}</details>
+  <p>The SHA-256 fingerprint identifies the exact package bytes when supported by the browser. Two different packages can declare the same name and version.</p>
+  <p>A score is a review priority, never a safety guarantee. Comments and documentation can match. Dynamically constructed URLs, obfuscated code and binary behavior can be missed. Signatures and publisher identity are unverified.</p>
+  <p><b>Limits</b> • 32 MiB archive, 3,000 entries, 96 MiB declared content, 8 MiB per text file and 32 MiB of inspected UTF-8 text. Reports can reveal host names and paths. Review before sharing.</p>`);
+}
+$("guide").onclick = guide;
+
+$("extHelp").onclick=guide;
+function overview() {
+  const c = current, [level,color] = risk(c.score);
+  $("artifact").hidden = false;
+  $("artifact").textContent = "Current file  ·  "+c.fileName+(c.sha256?"   /   SHA-256  "+c.sha256:"");
+  $("overview").innerHTML = `
+    <div class="package"><div class="avatar">${icon("box")}</div>
+    <div><h3>${escapeText(c.name)}</h3><div class="meta">v${escapeText(c.version)} &nbsp;·&nbsp; Manifest V${c.manifestVersion}</div></div></div>
+    <div class="score"><div class="gauge" aria-label="${c.score} out of 100"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" opacity=".1" stroke-width="5"/><circle cx="30" cy="30" r="26" pathLength="100" fill="none" stroke="${color}" stroke-width="5" stroke-dasharray="${c.score} 100" stroke-linecap="${c.score?"round":"butt"}"/></svg><strong>${c.score}</strong></div><div><small>Risk score</small><b>${level}</b></div></div>
+    <div class="metric">${icon("shield")}<div><b>${c.permissions.length}</b><small>Permissions</small></div></div>
+    <div class="metric">${icon("web")}<div><b>${c.domains.length}</b><small>Domains</small></div></div>`;
+}
+function rows() {
+  if(!current)return;
+  const c = current, q = $("filter").value.trim().toLowerCase();
+  const match = v => !q || JSON.stringify(v).toLowerCase().includes(q);
+  const locations = x => x.locations.map(s=>'<code>'+escapeText(s)+'</code>').join("");
+  let lead = "", html = "";
+  if (active === "Findings") {
+    lead = '<div class="note">'+c.inspected+' text files inspected · '+c.skipped+' other files skipped. Select a finding to review the evidence.</div>';
+    html = c.findings.filter(match).map(f=>`<details><summary><span class="points ${f.points>=14?"high":f.points>=8?"med":""}">+${f.points}</span>
+      <div class="grow"><div class="key">${escapeText(f.title)}</div><div class="sub">${escapeText(f.locations[0])}${f.count>1?" · "+f.count+" matches":""}</div></div>
+      <span class="tag">${f.type}</span>${icon("arrow","chev")}</summary><div class="description">${escapeText(f.description)}${locations(f)}${f.count>12?"Showing locations for the first 12 matches.":""}</div></details>`).join("");
+  } else if (active === "Permissions") {
+    lead = '<div class="note">Manifest declarations include optional requests and content-script matches. Granted access can differ.</div>';
+    html = c.permissions.filter(match).map(p=>`<div class="row">${icon("shield")}<code class="grow">${escapeText(p.name)}</code><span class="tag">${escapeText(p.source)}</span></div>`).join("");
+  } else if (active === "Domains") {
+    lead = '<div class="note">Bars show literal URL references relative to the most frequent host. A reference alone does not establish a connection.</div>';
+    html = c.domains.filter(match).map(d=>`<details><summary>${icon("web")}<span class="grow key">${escapeText(d.host)}</span><div class="domain"><i style="width:${100*d.count/c.domains[0].count}%"></i></div><span>${d.count}×</span>${icon("arrow","chev")}</summary><div class="description">Source locations for up to 12 references${locations(d)}</div></details>`).join("");
+  } else if (!prior) {
+    lead = '<div class="comparison">Choose an earlier package to reveal new access and removed signals.<button class="link" id="selectPrior">Compare versions</button></div>';
+  } else {
+    const diff = changes(prior,c);
+    lead = `<div class="comparison"><strong>${escapeText(prior.name)} v${escapeText(prior.version)} → ${escapeText(c.name)} v${escapeText(c.version)}</strong><span>Score change ${signed(diff.delta)}</span><button class="link" id="removePrior">Clear comparison</button></div>` +
+      (prior.sha256&&prior.sha256===current.sha256?'<div class="note">Both selected archives are byte-for-byte identical.</div>':"")+
+      (diff.mismatch?'<div class="note">Names or IDs differ. Confirm that these packages belong together.</div>':"");
+    html = ["added","removed"].map(k=>diff[k].filter(match).map(s=>`<div class="row"><span class="points ${k==="added"?"med":"positive"}" style="width:78px">${k==="added"?"Added":"Removed"}</span><div class="grow">${escapeText(s)}</div></div>`).join("")).join("");
+  }
+  $("results").innerHTML = lead + (html || (active==="Changes"&&!prior ? "" : '<div class="empty">'+(q?"No matching results.":active==="Changes"?"No category changes detected.":"No entries detected in the inspected content.")+"</div>"));
+  if ($("selectPrior")) $("selectPrior").onclick = compare;
+  if ($("removePrior")) $("removePrior").onclick = () => {prior=null; draw();};
+}
+function draw() {
+  $("report").hidden=$("reset").hidden=!current;
+  $("extReady").hidden=!!current;
+  $("compareBtn").disabled=$("save").disabled=!current||busy;
+  if(!current){
+    for(const name of ["artifact","overview","results","tabs"]) $(name).replaceChildren();
+    $("filter").value="";
+    return;
+  }
+  overview();
+  const diff = prior && changes(prior,current);
+  const counts = {Findings:current.findings.length, Permissions:current.permissions.length, Domains:current.domains.length, Changes:diff ? diff.added.length + diff.removed.length : null};
+  $("tabs").innerHTML = Object.entries(counts).map(([title,n])=>`<button data-tab="${title}" aria-pressed="${title===active}">${title}${n===null?"":"<span>"+n+"</span>"}</button>`).join("");
+  for (const button of $("tabs").children) button.onclick = () => {
+    active=button.dataset.tab;
+    for (const el of $("tabs").children) el.setAttribute("aria-pressed",String(el===button));
+    $("filter").value=""; rows();
+  };
+  $("filter").value=""; rows();
+}
+function notice(message="",error=false) {
+  $("status").textContent=message; $("status").className=error?"error":"";
+  $("status").hidden=!message;
+}
+function select(type) {
+  if (busy) return;
+  target=type; $("picker").value=""; $("picker").click();
+}
+function compare(){
+  if(!current || busy)return;
+  dialog("Compare versions",'<p>Current package: <b>'+escapeText(current.name)+' v'+escapeText(current.version)+'</b></p><p>Select an older version of the same extension. The report will list added and removed permissions, domains and code categories.</p><button class="primary" id="older">Choose earlier package</button>');
+  $("older").onclick=()=>{$("modal").close();select("prior");};
+}
+async function inspect(file, mode) {
+  if (!file || busy || (mode==="prior"&&!current)) return;
+  const unchanged=current?" Previous report unchanged.":"";
+  if (file.size>maxPackage) {notice("Package exceeds 32 MiB."+unchanged,true);return;}
+  busy=true;
+  const buttons=["open","compareBtn","save","reset"].map($);
+  buttons.forEach(b=>b.disabled=true);
+  let worker,url,timer;
+  try {
+    notice("Reading the package locally…");
+    const buffer=await file.arrayBuffer();
+    url=URL.createObjectURL(new Blob([$("engine").textContent],{type:"text/javascript"}));
+    worker=new Worker(url);
+    const report=await new Promise((resolve,reject)=>{
+      timer=setTimeout(()=>reject(new Error("Analysis exceeded 25 seconds.")),25000);
+      worker.onmessage=e=>e.data.error?reject(new Error(e.data.error)):resolve(e.data.result);
+      worker.onerror=()=>reject(new Error("The analyzer could not run in this browser."));
+      worker.postMessage(buffer,[buffer]);
+    });
+    report.fileName=file.name.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/gu," ").slice(0,255);
+    if(mode==="prior"){prior=report;active="Changes";}
+    else {current=report;prior=null;active="Findings";}
+    notice();
+  } catch(e){notice("Analysis failed. "+e.message.slice(0,240)+unchanged,true);}
+  finally {clearTimeout(timer);worker?.terminate();if(url)URL.revokeObjectURL(url);buttons.forEach(b=>b.disabled=false);busy=false;draw();}
+}
+function download(name,obj) {
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));
+  link.download=name; link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+$("open").onclick=()=>select("current");
+$("picker").onchange=e=>inspect(e.target.files[0],target);
+$("filter").oninput=rows;
+$("compareBtn").onclick=compare;
+$("save").onclick=()=>current&&!busy&&download("ExtRay-report.json",{tool:"ExtRay",sample:false,scope:"Static indicators only. No signature or runtime verification.",current,prior,changes:prior?changes(prior,current):null});
+$("reset").onclick=()=>{
+  if(busy)return;
+  current=prior=null;target="current";active="Findings";$("picker").value="";
+  notice();draw();$("open").focus();
+};
+for (const evt of ["dragover","drop"]) window.addEventListener(evt,e=>e.preventDefault());
+$("drop").ondragover=()=>$("drop").classList.add("drag");
+$("drop").ondragleave=()=>$("drop").classList.remove("drag");
+$("drop").ondrop=e=>{
+  $("drop").classList.remove("drag");
+  if(e.dataTransfer.files.length!==1) {notice("Drop one package at a time.",true);return;}
+  inspect(e.dataTransfer.files[0],"current");
+};
+draw();
+</script>
+</body>
+</html>

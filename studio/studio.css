@@ -1,0 +1,86 @@
+body{min-height:100vh}
+header{position:relative}
+#tools,.eyebrow,.eyebrow>span,.envRow,.chips,.netheading{display:flex;align-items:center}
+#tools{gap:6px}
+#tools button,.right button{background:none;border:0;color:var(--dim);font-weight:550;font-size:14px}
+#tools button[aria-pressed=true],#tools button:hover,.right button:hover{color:var(--teal);background:var(--pale)}
+#tools button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #38cfaa30}
+.round{width:36px;height:36px;padding:0}
+.right{gap:4px}
+.eyebrow{justify-content:space-between;color:var(--dim);font-size:12px;padding:21px 0 14px}
+.eyebrow>span{gap:9px}
+.eyebrow i{background:#1ec997;box-shadow:0 0 0 4px #19ddaa18;width:7px;height:7px;border-radius:50%;margin-left:4px}
+.hero{margin-top:0;box-shadow:inset 0 0 0 1px #80ffd01f,0 6px 15px #07182206}
+.purple{background:radial-gradient(ellipse 39% 145% at 80% 55%,#563994,transparent),linear-gradient(108deg,#191d37,#272344);box-shadow:inset 0 0 0 1px #9984ff4d}
+.purple .primary{background:#cfbcff;color:#2c175d}.purple .primary:hover{background:#ede1ff}
+.blue{background:radial-gradient(ellipse 37% 135% at 80% 50%,#114678,transparent),linear-gradient(108deg,#112436,#0e2440);box-shadow:inset 0 0 0 1px #65b0ff40}
+.blue .primary{background:#90d5ff;color:#082a4b}.blue .primary:hover{background:#c3ecff}
+#screenNet.live #sweep{animation:sweep 9s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){main>div:not([hidden]) .hero{animation:arrive .32s ease-out} @keyframes arrive{from{opacity:.6;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){#screenNet.live #sweep{animation:none}}
+#gitStatus,#netStatus{background:var(--pale);padding:12px 18px;margin:0 0 14px;border-radius:10px;overflow-wrap:anywhere}
+#netStatus.error,#gitStatus.error{background:#ffebe7;color:#9d3622}
+.envRow,.netheading{justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 24px}
+.envRow .grow{min-width:135px}
+.chips{gap:20px;flex-wrap:wrap}
+.chips span{display:grid;color:var(--dim);font-size:13px;border-left:1px solid var(--line);padding-left:21px}
+.chips b{font-size:21px;color:var(--ink)}
+#netReport .panel,#gitReport .panel{margin-bottom:18px}
+.envRow+.row,.netheading+.row,.netheading+details{border-top:1px solid var(--line)}
+.small{height:32px;font-size:12px;min-width:99px}
+.known{color:var(--teal);background:var(--pale)}
+.side{flex:1;max-width:28%;word-break:break-word}
+#body .choice{align-items:center;justify-content:flex-start;padding:12px 15px;height:auto;font-size:14px;text-align:left;white-space:normal}
+#body ul,#body ol{padding-left:22px}
+#body li{margin-bottom:9px}
+#body select{display:block;width:100%;font:inherit;background:inherit;color:inherit;padding:10px;margin:15px 0;border-radius:8px}
+#body input[type=checkbox]{accent-color:#0a9781}
+body.dark{--ink:#ecf2f5;--dim:#9caebc;--line:#26343e;--teal:#71e9c7;--pale:#123633;background:radial-gradient(ellipse 74% 620px at top right,#112a32aa,transparent),#090f16;color-scheme:dark}
+.dark header{background:#0c131ceb;border-color:#202d38}
+.dark .hero{background:radial-gradient(ellipse 40% 130% at 80% 40%,#145751,transparent),linear-gradient(112deg,#102833,#0d3036)}
+.dark .hero.purple{background:radial-gradient(ellipse 40% 130% at 80% 55%,#4a3483,transparent),linear-gradient(115deg,#1c1d39,#211c38)}
+.dark .hero.blue{background:radial-gradient(ellipse 40% 130% at 80% 50%,#144776,transparent),linear-gradient(108deg,#112436,#0e2440)}
+.dark .overview,.dark .panel,.dark dialog{background:#101923}
+.dark .note,.dark .comparison,.dark #body details{background:#0e1620}
+.dark button:not(.primary):not(.link):not(nav button):not(#tools button):not(.right button){background:#16212c;border-color:#344450}
+.dark button:not(.primary):not(.link):not(nav button):not(#tools button):not(.right button):hover,.dark summary:hover{background:#1b2b37}
+.dark #body p,.dark .description{color:#bfced7}
+.dark code,.dark .sub,.dark .search{color:#9eb3c4}
+.dark .search input::placeholder{color:#8296a7}
+.dark .tag,.dark .points,.dark nav span{background:#202e3b;color:#b8c9d7}
+.dark nav button{background:none}
+.dark nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+.dark nav button[aria-pressed=true] span,.dark .known,.dark #status,.dark .positive{background:var(--pale);color:var(--teal);border-color:#1d4e47}
+.dark .metric .ico{color:#7db6b5}
+.dark .row+.row,.dark details+details{border-color:#23303b}
+.dark .high,.dark #status.error,.dark #gitStatus.error,.dark #netStatus.error{background:#422421;color:#ff9d80;border-color:#57302d}
+.dark .med{background:#392e1a;color:#ffc96b}
+.dark .domain{background:#233b40}
+.dark .domain i{background:#55c9b2}
+.dark option{background:#12212c}
+@media(max-width:900px){#tools button{font-size:13px;padding:0 9px}.right{gap:0}.right button{padding:0 9px}.brand{font-size:21px}.brand svg{height:29px;width:29px}}
+@media(max-width:760px){
+ .top{height:auto;flex-wrap:wrap;padding:14px 0 8px;gap:10px}
+ #tools{order:3;width:100%;justify-content:space-between;gap:0}
+ #tools button{font-size:12px;padding:0 7px;gap:5px;height:34px}
+ .eyebrow{padding:13px 0;font-size:11px}
+ .actions{flex-wrap:wrap;gap:6px}.chips{gap:14px}.chips span{padding-left:12px}
+ .side{display:none}.netheading,.envRow{padding:16px}
+}
+@media(max-width:400px){#tools button .ico{display:none}.eyebrow #toolInfo{display:none}.actions button{font-size:11px}.small{min-width:72px;padding:0 6px}}
+.webcell{width:104px;text-align:right}
+@media(max-width:760px){.webcell{width:auto}.webcell:empty{display:none}.webcell .tag{display:inline;font-size:10px;padding:3px}.small{min-width:76px;padding:0 6px}.netheading>.chips{width:100%}}
+
+#screenGit .mark{color:#7952ce;background:#f1edff}
+#screenNet .mark{color:#216db2;background:#e5f2ff}
+.dark #screenGit .mark{color:#ccafff;background:#302644}
+.dark #screenNet .mark{color:#8ed0fa;background:#19334e}
+#gitStatus,#netStatus{margin:16px 0}
+#liveLabel{overflow-wrap:anywhere;min-width:0}
+#screenNet.live #liveLabel{color:#a7eaff}
+#screenNet .upload{max-width:62%}
+@media(max-width:760px){#screenNet .upload{max-width:100%}}
+
+.eyebrow .build{padding-left:10px;border-left:1px solid var(--line);font:11px var(--mono)}
+@media(max-width:560px){.eyebrow #toolInfo{display:none}}

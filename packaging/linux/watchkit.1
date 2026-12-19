@@ -1,0 +1,41 @@
+.TH WATCHKIT 1 "December 2026" "Watchkit 1.1" "User Commands"
+.SH NAME
+watchkit \- inspect extension packages, staged changes and local device metadata
+.SH SYNOPSIS
+.B watchkit
+.RI [ command ]
+.SH DESCRIPTION
+With no arguments, open a dashboard in the default desktop browser.
+Use the power button in the dashboard to stop the local server.
+.SH OPTIONS
+.TP
+.B --version
+Print the installed version.
+.TP
+.B --local-server
+Start a server bound to IPv4 loopback and print a private launch URL.
+Keep the session URL private.
+.TP
+.B check [--json]
+Review added text in the current Git index and staged environment filenames.
+Binary patches and prior history are skipped.
+.TP
+.B demo [--json]
+Show a synthetic finding. This intentionally returns status 1.
+.TP
+.B status
+Inspect the pre-commit hook without changing it.
+.TP
+.B install
+Install a managed hook in a trusted worktree. Existing hooks are preserved.
+.TP
+.B uninstall
+Remove an unchanged managed hook and its local helper binary.
+.SH EXIT STATUS
+The Git check exits 0 for no findings, 1 for findings or 2 for errors.
+.SH FILES
+.I /usr/share/doc/watchkit/README.md
+contains the Linux desktop guide.
+.SH SEE ALSO
+.BR git (1),
+.BR githooks (5)

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Watchkit">
+<defs><linearGradient id="mint" x1="0" x2="0.7" y1="0" y2="1"><stop stop-color="#b6ffe9"/><stop offset="1" stop-color="#45e5bd"/></linearGradient></defs>
+<rect x="6" y="7" width="116" height="116" rx="31" fill="#0e383d"/>
+<rect x="6" y="5" width="116" height="113" rx="31" fill="url(#mint)"/>
+<path d="M24 36 47 90 64 55 81 90 104 36" fill="none" stroke="#0c2c34" stroke-width="13" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,5 @@
+Watchkit
+The project source currently carries no explicit public license grant.
+The package identifier LicenseRef-Watchkit denotes this project-specific status.
+The bundled Go runtime and standard library are distributed with their license.
+See /usr/share/licenses/watchkit/Go-LICENSE for the full Go copyright and terms.

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Watchkit
+GenericName=Local Security Tools
+Comment=Review extensions, staged Git changes and local device metadata
+Exec=watchkit
+TryExec=watchkit
+Icon=watchkit
+Terminal=false
+StartupNotify=false
+Categories=System;Security;
+Keywords=Git;Extensions;Network;Privacy;Secrets;

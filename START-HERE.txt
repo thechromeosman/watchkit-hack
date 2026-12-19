@@ -1,0 +1,27 @@
+WATCHKIT  1.1.0-rc.3   |   Linux and Windows x64 release candidate
+
+Quit any older Watchkit session with the power button.
+
+Windows
+Open the downloaded Watchkit executable. If this came as a ZIP, extract it
+and open Watchkit.exe. Git for Windows must be on PATH for CommitGuard.
+
+Linux
+Use the RPM for Fedora or the DEB for Debian. Install it with the desktop
+package manager, then open Watchkit from Applications.
+
+Check the version above the dashboard banner. It should say v1.1.0-rc.3.
+
+1. ExtRay > Open package. Choose a browser extension file (CRX, XPI or ZIP).
+2. CommitGuard > Choose repository. Select a trusted Git project with staged
+   changes. Use Manage hook if you want automatic pre-commit checks.
+3. NetLantern > Choose adapter > Start monitoring. Select a private network
+   you manage. An empty neighbor cache can return zero devices.
+4. Help > Run system checks tests the setup. It does not scan a project.
+5. Clear report removes the displayed result. The power button ends the app.
+
+Each installed hook keeps its own checker. To update it, select the project,
+remove the managed hook, then install the new one. Existing custom hooks
+are preserved. Closing the app leaves installed hooks in place.
+
+Unsigned build. Native Windows and Fedora verification remains pending.

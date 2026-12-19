@@ -433,11 +433,3 @@ Contributions that improve defensive detection, usability, accessibility, docume
 When reporting a bug, include the Watchkit version, operating system, reproduction steps and relevant sanitized output. Keep active credentials, session links, private network identifiers and confidential extension files out of public issues.
 
 For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and use a private repository security advisory when available.
-
-## License
-
-The supplied source archive currently contains no license grant for the project. A public repository can be viewed, but permission to copy, modify or redistribute the project should be established through an explicit license from the copyright holder. Review the licensing terms before reusing the code.
-
----
-
-**If Watchkit helps you review your code, extensions or local network, consider starring the repository and sharing constructive feedback.**
